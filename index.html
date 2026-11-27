@@ -184,10 +184,16 @@ a.tiroir-item { text-decoration: none; }
 .pastille { position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--tomato); color: #fff; font: 700 11px/20px var(--font); box-shadow: 0 0 0 2px var(--leaf); }
 .toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 30; width: max-content; max-width: min(520px, calc(100vw - 32px)); background: #2B2A24; color: #fff; font: 600 14px/1.4 var(--font); padding: 10px 16px; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
 .toast.alerte { background: var(--tomato); }
-.exemples { margin: 10px auto 0; max-width: 760px; background: var(--leaf-soft); border: 1px solid #CFE5D3; border-radius: 12px; padding: 10px 14px; font-size: 15px; }
-.exemples .btns { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 8px; }
-.exemples a { color: var(--leaf); font-weight: 600; }
+.exemples { margin: 10px auto 0; max-width: 760px; background: #fff; border: 1px solid #E9E2D2; border-radius: 16px; padding: 12px 16px; font-size: 15px; }
+.exemples h3 { margin: 0 0 4px; font: 600 19px/1.2 var(--display); color: var(--leaf); }
+.exemples p { margin: 0; }
+.exemples .btns { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 10px; }
 #ex-remettre:disabled, #ex-effacer2:disabled { opacity: .4; cursor: default; }
+header .pastille-aide { flex: none; display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 12px; border-radius: 16px; background: rgba(255,255,255,.2); color: #fff !important; font-weight: 700; font-size: 14px; text-decoration: none; white-space: nowrap; }
+.pastille-aide:hover, .pastille-aide:focus-visible { background: rgba(255,255,255,.32); outline: none; }
+header h1 { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#etat:not(.alerte) { display: none !important; }   /* démo : rien n'est envoyé sur Internet ; l'état ne s'affiche qu'en cas d'erreur */
+@media (max-width: 480px) { header h1 { font-size: 24px; } header { gap: 8px; padding: 14px 14px; } header .pastille-aide { width: 40px; height: 40px; padding: 0; justify-content: center; border-radius: 12px; font-size: 20px; } .pastille-aide .pa-mot { display: none; } }
 .version { text-align: center; color: var(--muted); font-size: 12px; padding-top: 26px; }
 </style>
 </head>
@@ -231,12 +237,14 @@ a.tiroir-item { text-decoration: none; }
     <button class="btn-menu" id="btn-menu" type="button" aria-label="Ouvrir le menu">☰</button>
     <h1 id="titre-vue">Maliste</h1>
     <span class="etat" id="etat">Chargement…</span>
+    <a class="pastille-aide" id="pastille-aide" href="fiche-formation.html" target="_blank" rel="noopener" title="Fiche d'aide">❓<span class="pa-mot"> Aide</span></a>
     <button class="btn-menu btn-sauv" id="btn-sauv" type="button" title="Sauvegarder" aria-label="Sauvegarder">💾<span class="pastille" id="pastille-sauv" hidden></span></button>
     <button class="btn-menu" id="btn-actions" type="button" aria-label="Renommer ou archiver" hidden>⋮</button>
   </header>
   <div class="exemples" id="exemples" hidden>
-    👋 Maliste DEMO contient des <b>exemples</b> pour la découvrir : cocher un article, taper « ba » dans le champ du bas, glisser un magasin avec ⠿, ouvrir le menu ☰ (autre liste, notes, archives)… Ensuite, effacer les exemples pour commencer sa propre liste.
-    <div class="btns"><button class="pop-ok" id="ex-effacer" type="button">🧹 Effacer les exemples</button><a href="fiche-formation.html" target="_blank" rel="noopener">❓ Aide</a></div>
+    <h3>🧪 Exemples</h3>
+    <p>Des exemples (magasins, éléments cochés, liste Bricolage, notes, archives) pour découvrir ou présenter Maliste DEMO. Les ajouter ne modifie pas les listes existantes ; les effacer ne retire que les exemples.</p>
+    <div class="btns"><button class="pop-ok" id="ex-remettre" type="button">🧪 Ajouter les exemples</button><button class="lien rouge" id="ex-effacer2" type="button">🧹 Effacer les exemples</button></div>
     <div class="confirme" id="ex-confirme" hidden><span>Supprimer tous les exemples (listes, articles, notes) ? Ce qui a été ajouté à la « Liste de courses » est conservé.</span><button class="non" id="ex-non" type="button">Annuler</button><button class="oui" id="ex-oui" type="button">Effacer</button></div>
   </div>
   <div class="pop" id="pop-actions" hidden>
@@ -305,10 +313,6 @@ a.tiroir-item { text-decoration: none; }
       <div class="confirme" id="rest-confirme" hidden><span id="rest-txt"></span><button class="non" id="rest-non" type="button">Annuler</button><button class="oui" id="rest-oui" type="button">Tout remplacer</button></div>
       <input type="file" id="file-json" accept=".json,application/json" hidden>
     </div>
-    <div class="bloc-s"><h3>🧪 Exemples</h3>
-      <p class="note">Des exemples (magasins, éléments cochés, liste Bricolage, notes, archives) pour découvrir ou présenter Maliste DEMO. Les remettre ne modifie pas les listes existantes ; les effacer ne retire que les exemples.</p>
-      <div class="btns"><button class="pop-ok" id="ex-remettre" type="button">🧪 Remettre les exemples</button><button class="lien rouge" id="ex-effacer2" type="button">🧹 Effacer les exemples</button></div>
-    </div>
     <div class="sauv-msg" id="sauv-msg" role="status"></div>
   </section>
 
@@ -322,7 +326,7 @@ a.tiroir-item { text-decoration: none; }
 <div class="toast" id="toast" role="status" hidden></div>
 <script type="module">
 /*
-    Maliste DEMO 1.4 — liste de courses sans compte (JLApplis), tirée de Maliste 1.19
+    Maliste DEMO 1.5 — liste de courses sans compte (JLApplis), tirée de Maliste 1.19
     Les données restent dans le navigateur de l'appareil (localStorage) : pas de compte, pas de Firebase, rien n'est envoyé.
     Fichiers à côté : manifest.webmanifest, sw.js, icon-192.png, icon-512.png, fiche-formation.html
     Copyright (C) 2026 Jluc — JLApplis — Licence GPL v3 (voir LICENSE)
@@ -495,7 +499,7 @@ const { initializeApp, getAuth, onAuthStateChanged, signInWithEmailAndPassword, 
   };
 })();
 
-const VERSION = "1.4";   // version de Maliste DEMO (tirée de Maliste 1.19)
+const VERSION = "1.5";   // version de Maliste DEMO (tirée de Maliste 1.19)
 
 /* chaque écriture compte comme une modification non sauvegardée (sur cet appareil) */
 /* compteur de modifications non sauvegardées, PARTAGÉ entre appareils (Firestore : users/{uid}/meta/sauvegarde) :
@@ -636,6 +640,7 @@ function rafraichirVue() {
   if (v.type === "notes") rendreNotes();
   if (v.type === "archives") rendreArchives();
   if (v.type === "sauvegarde") rendreSauvegarde();
+  if (typeof majExemples === "function") majExemples();
   if (v.type === "note" && g && document.activeElement !== $("note-titre") && document.activeElement !== $("note-texte") && !NOTE_SALE) chargerNote(g);
 }
 function ouvrirListe(gid) {
@@ -859,13 +864,13 @@ function suggerer() {
 
 /* ---------- Maliste DEMO : exemples de la première ouverture ---------- */
 function majExemples() {
-  const a = aDesExemples(), e = $("exemples"); if (e) e.hidden = !a;
+  const a = aDesExemples(), e = $("exemples");
+  if (e) e.hidden = !(VUE && VUE.type === "liste" && VUE.id === "courses");   // page d'accueil seulement
   $("ex-remettre").disabled = a; $("ex-effacer2").disabled = !a;
 }
-$("ex-effacer").addEventListener("click", () => { $("ex-confirme").hidden = false; $("ex-non").focus(); });
-$("ex-effacer2").addEventListener("click", () => { $("ex-confirme").hidden = false; window.scrollTo(0, 0); $("ex-non").focus(); });
+$("ex-effacer2").addEventListener("click", () => { $("ex-confirme").hidden = false; $("ex-non").focus(); });
 $("ex-remettre").addEventListener("click", () => {
-  remettreExemples(); majExemples(); montrer({ type: "liste", id: "courses" }); toast("Exemples remis : ils s'ajoutent aux listes existantes.");
+  remettreExemples(); majExemples(); montrer({ type: "liste", id: "courses" }); toast("Exemples ajoutés : ils s'ajoutent aux listes existantes.");
 });
 $("ex-non").addEventListener("click", () => { $("ex-confirme").hidden = true; });
 $("ex-oui").addEventListener("click", () => {
