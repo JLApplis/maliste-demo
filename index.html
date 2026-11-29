@@ -8,8 +8,6 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fredoka:wght@500;600&display=swap">
 <style>
 /* Layout : « marché frais » — bandeau vert feuille, liste sur une fiche blanche, fond crème, touches tomate */
 :root {
@@ -22,8 +20,8 @@
   --leaf-soft: #E6F2E8;  /* vert pâle : suggestions */
   --tomato: #E1543A;     /* tomate : suppression, alertes */
   --field: #FFFCF5;      /* fond des champs */
-  --font: "Figtree", "Segoe UI", system-ui, sans-serif;
-  --display: "Fredoka", "Figtree", "Segoe UI", system-ui, sans-serif;
+  --font: system-ui, "Segoe UI", Roboto, sans-serif;   /* polices de l'appareil : aucun contact avec Google */
+  --display: system-ui, "Segoe UI", Roboto, sans-serif;
   color-scheme: light;
 }
 * { box-sizing: border-box; }
@@ -228,7 +226,7 @@ header h1 { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space
   <button class="tiroir-item" id="aller-archives" type="button"><span class="ic">🗄️</span>Archives<span class="compte" id="nb-archives"></span></button>
   <button class="tiroir-item" id="aller-sauvegarde" type="button"><span class="ic">💾</span>Sauvegarde</button>
   <a class="tiroir-item" id="aller-aide" href="fiche-formation.html" target="_blank" rel="noopener"><span class="ic">❓</span>Aide</a>
-  <div class="tiroir-pied">Maliste DEMO <span id="version"></span> — JLApplis<br><small>tirée de Maliste 1.19, licence GPL v3</small><br><button class="deco" id="deco" type="button" hidden>Se déconnecter</button>
+  <div class="tiroir-pied">Maliste DEMO <span id="version"></span> — JLApplis<br><small>tirée de Maliste 1.20, licence GPL v3</small><br><button class="deco" id="deco" type="button" hidden>Se déconnecter</button>
     <div class="deco-confirme" id="deco-confirme" hidden><span>Se déconnecter ?</span><span class="deco-btns"><button class="non" id="deco-non" type="button">Annuler</button><button class="oui" id="deco-oui" type="button">Se déconnecter</button></span></div></div>
 </nav>
 
@@ -326,7 +324,7 @@ header h1 { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space
 <div class="toast" id="toast" role="status" hidden></div>
 <script type="module">
 /*
-    Maliste DEMO 1.5 — liste de courses sans compte (JLApplis), tirée de Maliste 1.19
+    Maliste DEMO 1.6 — liste de courses sans compte (JLApplis), tirée de Maliste 1.20
     Les données restent dans le navigateur de l'appareil (localStorage) : pas de compte, pas de Firebase, rien n'est envoyé.
     Fichiers à côté : manifest.webmanifest, sw.js, icon-192.png, icon-512.png, fiche-formation.html
     Copyright (C) 2026 Jluc — JLApplis — Licence GPL v3 (voir LICENSE)
@@ -499,7 +497,7 @@ const { initializeApp, getAuth, onAuthStateChanged, signInWithEmailAndPassword, 
   };
 })();
 
-const VERSION = "1.5";   // version de Maliste DEMO (tirée de Maliste 1.19)
+const VERSION = "1.6";   // version de Maliste DEMO (tirée de Maliste 1.20)
 
 /* chaque écriture compte comme une modification non sauvegardée (sur cet appareil) */
 /* compteur de modifications non sauvegardées, PARTAGÉ entre appareils (Firestore : users/{uid}/meta/sauvegarde) :

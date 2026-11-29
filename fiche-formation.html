@@ -3,8 +3,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Maliste DEMO — Fiche de formation</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%93%98%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fredoka:wght@500;600&display=swap">
 <!--
   Fiche de formation — Maliste DEMO
   Copyright (C) 2026 Jluc — JLApplis — Licence GPL v3
@@ -13,8 +11,8 @@
 :root {
   --bg: #FBF6EC; --surface: #FFFFFF; --fg: #2B2A24; --muted: #6B6455; --line: #EAE1CF;
   --leaf: #2E7D4F; --leaf-soft: #E6F2E8; --tomato: #E1543A; --jaune: #FFF3CD; --jaune-fg: #664D03;
-  --font: "Figtree", "Segoe UI", system-ui, sans-serif;
-  --display: "Fredoka", "Figtree", "Segoe UI", system-ui, sans-serif;
+  --font: system-ui, "Segoe UI", Roboto, sans-serif;   /* polices de l'appareil : aucun contact avec Google */
+  --display: system-ui, "Segoe UI", Roboto, sans-serif;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 var(--font); }
@@ -78,7 +76,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding: 10px
 <body>
 <header class="hero"><div class="wrap">
   <div><h1>Maliste DEMO — Fiche de formation</h1><div class="sous">La liste de courses à cocher, sans compte, enregistrée dans votre navigateur</div></div>
-  <div class="badges"><span class="badge" id="fiche-version">Maliste DEMO 1.5</span><a class="badge" href="./" style="text-decoration:none">🛒 Ouvrir Maliste DEMO</a><button class="badge" type="button" onclick="window.print()">🖨️ Imprimer</button></div>
+  <div class="badges"><span class="badge" id="fiche-version">Maliste DEMO 1.6</span><a class="badge" href="./" style="text-decoration:none">🛒 Ouvrir Maliste DEMO</a><button class="badge" type="button" onclick="window.print()">🖨️ Imprimer</button></div>
 </div></header>
 
 <nav class="sommaire" aria-label="Sommaire"><div class="wrap">
@@ -198,5 +196,5 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding: 10px
 </section>
 
 </main>
-<footer><span id="fiche-version-pied">Maliste DEMO 1.5</span> — © 2026 Jluc — JLApplis — Licence GNU GPL v3 — tirée de l'application Maliste</footer>
+<footer><span id="fiche-version-pied">Maliste DEMO 1.6</span> — © 2026 Jluc — JLApplis — Licence GNU GPL v3 — tirée de l'application Maliste</footer>
 </body></html>
