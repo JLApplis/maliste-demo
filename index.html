@@ -226,7 +226,7 @@ header h1 { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space
   <button class="tiroir-item" id="aller-archives" type="button"><span class="ic">🗄️</span>Archives<span class="compte" id="nb-archives"></span></button>
   <button class="tiroir-item" id="aller-sauvegarde" type="button"><span class="ic">💾</span>Sauvegarde</button>
   <a class="tiroir-item" id="aller-aide" href="fiche-formation.html" target="_blank" rel="noopener"><span class="ic">❓</span>Aide</a>
-  <div class="tiroir-pied">Maliste DEMO <span id="version"></span> — JLApplis<br><small>tirée de Maliste 1.20, licence GPL v3</small><br><button class="deco" id="deco" type="button" hidden>Se déconnecter</button>
+  <div class="tiroir-pied">Maliste DEMO <span id="version"></span> — JLApplis<br><small>tirée de Maliste 1.21, licence GPL v3</small><br><button class="deco" id="deco" type="button" hidden>Se déconnecter</button>
     <div class="deco-confirme" id="deco-confirme" hidden><span>Se déconnecter ?</span><span class="deco-btns"><button class="non" id="deco-non" type="button">Annuler</button><button class="oui" id="deco-oui" type="button">Se déconnecter</button></span></div></div>
 </nav>
 
@@ -236,8 +236,8 @@ header h1 { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space
     <h1 id="titre-vue">Maliste</h1>
     <span class="etat" id="etat">Chargement…</span>
     <a class="pastille-aide" id="pastille-aide" href="fiche-formation.html" target="_blank" rel="noopener" title="Fiche d'aide">❓<span class="pa-mot"> Aide</span></a>
-    <button class="btn-menu btn-sauv" id="btn-sauv" type="button" title="Sauvegarder" aria-label="Sauvegarder">💾<span class="pastille" id="pastille-sauv" hidden></span></button>
     <button class="btn-menu" id="btn-actions" type="button" aria-label="Renommer ou archiver" hidden>⋮</button>
+    <button class="btn-menu btn-sauv" id="btn-sauv" type="button" title="Sauvegarder" aria-label="Sauvegarder">💾<span class="pastille" id="pastille-sauv" hidden></span></button>
   </header>
   <div class="exemples" id="exemples" hidden>
     <h3>🧪 Exemples</h3>
@@ -324,7 +324,7 @@ header h1 { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space
 <div class="toast" id="toast" role="status" hidden></div>
 <script type="module">
 /*
-    Maliste DEMO 1.6 — liste de courses sans compte (JLApplis), tirée de Maliste 1.20
+    Maliste DEMO 1.7 — liste de courses sans compte (JLApplis), tirée de Maliste 1.21
     Les données restent dans le navigateur de l'appareil (localStorage) : pas de compte, pas de Firebase, rien n'est envoyé.
     Fichiers à côté : manifest.webmanifest, sw.js, icon-192.png, icon-512.png, fiche-formation.html
     Copyright (C) 2026 Jluc — JLApplis — Licence GPL v3 (voir LICENSE)
@@ -497,7 +497,7 @@ const { initializeApp, getAuth, onAuthStateChanged, signInWithEmailAndPassword, 
   };
 })();
 
-const VERSION = "1.6";   // version de Maliste DEMO (tirée de Maliste 1.20)
+const VERSION = "1.7";   // version de Maliste DEMO (tirée de Maliste 1.21)
 
 /* chaque écriture compte comme une modification non sauvegardée (sur cet appareil) */
 /* compteur de modifications non sauvegardées, PARTAGÉ entre appareils (Firestore : users/{uid}/meta/sauvegarde) :
